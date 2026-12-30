@@ -28,8 +28,9 @@ care; it does not diagnose, treat, or replace it.
 - **Navigation:** switching tabs preserves each section's position. Tapping the selected tab again
   returns that section to its root; tapping Home again also returns the home list to the top.
 - **Notifications:** Android/iOS permission is requested once after onboarding and when the person
-  enables or changes the optional daily reminder. If access is denied, Settings offers a direct
-  link to the app's notification settings. Reminders remain off until explicitly enabled.
+  enables or changes the optional daily reminder. If access is denied, Settings can open the app's
+  notification settings, recheck access when the person returns, and continue to the reminder time
+  picker. The reminder stays off unless permission is granted and scheduling succeeds.
 
 ## Design principles
 
