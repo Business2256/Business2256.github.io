@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183f39">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'none'; style-src 'self'; upgrade-insecure-requests">
+    <meta name="description" content="What Steady stores on your device and what this early build does not send anywhere.">
+    <title>Privacy — Steady</title>
+    <link rel="icon" type="image/png" href="assets/brand/steady_icon.png">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Steady home"><img src="assets/brand/steady_icon.png" alt=""><span>steady</span></a>
+      <nav aria-label="Main navigation"><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="pilot.html">Pilot</a></nav>
+    </header>
+    <main class="doc-page wrap">
+      <p class="eyebrow">Privacy overview · v0.1.9</p>
+      <h1>Your entries stay on your device.</h1>
+      <p class="doc-lede">Steady is built as a local-first app. This release has no account, cloud sync, analytics, ads, or app network service.</p>
+      <section>
+        <h2>Inside the app</h2>
+        <ul><li>Journal entries, loop records, tags, check-ins, and medication records are kept in an encrypted local vault.</li><li>An optional app lock asks for your device authentication. It is separate from the vault encryption.</li><li>Daily reminders are scheduled locally and use generic notification text. You control notification permission and can turn reminders off.</li><li>There is no Google Drive backup or recovery path in this build. If the device and its secure key are lost, the app data cannot be restored.</li></ul>
+      </section>
+      <section>
+        <h2>On this website</h2>
+        <p>The landing page uses local HTML, CSS, and image assets. It does not load third-party scripts, analytics, forms, or embedded content. GitHub Pages hosts the site and may process technical request data under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub’s privacy statement</a>.</p>
+      </section>
+      <section>
+        <h2>Limits</h2>
+        <p>This is an early pilot build, not a security certification or medical product. Do not use it as a substitute for qualified care. Before sharing feedback, remove personal health information and use fictional examples.</p>
+      </section>
+      <div class="doc-links"><a href="./">Back to Steady home</a><a href="features.html">Feature list</a><a href="pilot.html">Pilot checklist</a></div>
+    </main>
+    <footer class="footer wrap"><a class="brand footer-brand" href="./"><img src="assets/brand/steady_icon.png" alt=""><span>steady</span></a><p>Personal reflection and self-regulation, with your choices in your control.</p><a href="features.html">Features →</a></footer>
+  </body>
+</html>

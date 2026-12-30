@@ -2,4 +2,4 @@
 
 This repository publishes the portfolio homepage at https://business2256.github.io/.
 
-It gathers public software projects from the Business2256 account, including the active Steady app project, Chat The Box, Fine Dining, and FitTrack. Each project card links to its own repository; Steady also has a dedicated page at https://business2256.github.io/steady/.
+It gathers selected software projects from the Business2256 account, including Steady, Chat The Box, Fine Dining, and FitTrack. Steady's public project page and HTML feature/privacy/pilot pages live under `steady/`. Its downloadable Android builds are published separately from the private application source at the public `steady-downloads` release repository.
