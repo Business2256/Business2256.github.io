@@ -200,8 +200,31 @@ h1 em { color: var(--rust); font-style: normal; }
 .small-note a { color: var(--pine); font-weight: 600; }
 
 /* Interactive ABI download drawer */
+.more-downloads {
+  margin-top: 14px;
+}
+.more-downloads > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+.more-downloads > summary::-webkit-details-marker { display: none; }
+.more-downloads > summary::before {
+  content: '▸';
+  display: inline-block;
+  font-size: 11px;
+  transition: transform .18s ease;
+}
+.more-downloads[open] > summary::before { transform: rotate(90deg); }
+.more-downloads > summary:hover { color: var(--pine); }
 .download-meta {
-  margin-top: 16px;
+  margin-top: 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
