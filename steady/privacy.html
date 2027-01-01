@@ -1,38 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#183f39">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'none'; style-src 'self'; upgrade-insecure-requests">
-    <meta name="description" content="What Steady stores on your device and what this early build does not send anywhere.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self'; upgrade-insecure-requests">
+    <meta name="description" content="What Steady stores on your device, how the release APK is signed, and what this build never sends anywhere.">
     <title>Privacy — Steady</title>
     <link rel="icon" type="image/png" href="assets/brand/steady_icon.png">
     <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="topbar">
       <a class="brand" href="./" aria-label="Steady home"><img src="assets/brand/steady_icon.png" alt=""><span>steady</span></a>
-      <nav aria-label="Main navigation"><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="pilot.html">Pilot</a></nav>
+      <div class="topbar-right">
+        <nav aria-label="Main navigation">
+          <a href="features.html" data-en="Features" data-ar="الميزات">Features</a>
+          <a href="privacy.html" aria-current="page" data-en="Privacy" data-ar="الخصوصية">Privacy</a>
+          <a href="pilot.html" data-en="Pilot" data-ar="التجربة">Pilot</a>
+        </nav>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
+      </div>
     </header>
     <main class="doc-page wrap">
       <p class="eyebrow">Privacy overview · v0.1.24</p>
-      <h1>Your entries stay on your device.</h1>
-      <p class="doc-lede">Steady is built as a local-first app. This release has no account, cloud sync, analytics, ads, or app network service.</p>
+      <h1 data-en="Your entries stay on your device." data-ar="بياناتك تبقى على جهازك.">Your entries stay on your device.</h1>
+      <p class="doc-lede" data-en="Steady is built as a local-first app. This release has no account, cloud sync, analytics, ads, or INTERNET permission." data-ar="صُمّم Steady كتطبيق محلي أولًا. لا يحتوي على حسابات أو مزامنة سحابية أو تحليلات أو إعلانات أو إذن إنترنت.">Steady is built as a local-first app. This release has no account, cloud sync, analytics, ads, or INTERNET permission.</p>
       <section>
-        <h2>Inside the app</h2>
-        <ul><li>Journal entries, loop records, tags, Needs vs wants items, check-ins, and medication records are kept in an AES-256-GCM encrypted local vault and included in Delete everything.</li><li>An optional app lock asks for your device authentication and enables screenshot/snapshot blocking on Android.</li><li>Daily reminders are optional, scheduled locally, and hidden on the lock screen by default.</li><li>v0.1.24 adds passphrase-encrypted backup &amp; restore (PBKDF2-HMAC-SHA256 + AES-256-GCM). Android cloud backups and device transfers are explicitly excluded in the manifest.</li></ul>
-      </section>
-      <section>
-        <h2>On this website</h2>
-        <p>The landing page uses local HTML, CSS, and image assets. It does not load third-party scripts, analytics, forms, or embedded content. GitHub Pages hosts the site and may process technical request data under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub’s privacy statement</a>.</p>
+        <h2>How your privacy is protected</h2>
+        <div class="accordion">
+          <details open>
+            <summary>Inside the Android app</summary>
+            <div class="acc-body">
+              <ul>
+                <li>Journal entries, loop records, tags, Needs vs wants items, check-ins, and medication records stay in an AES-256-GCM encrypted local vault and are included in Delete everything.</li>
+                <li>Optional app lock asks for device biometrics/PIN and blocks screenshots and app-switcher previews on Android.</li>
+                <li>Daily reminders are optional, scheduled locally, and hidden on the lock screen by default.</li>
+                <li>Manual backups are passphrase-encrypted (PBKDF2-HMAC-SHA256 + AES-256-GCM). Android cloud backups and device transfers are explicitly excluded in the manifest.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Release signing &amp; APK verification</summary>
+            <div class="acc-body">
+              <p>Starting with <code>v0.1.24</code>, distributed APKs are signed with a private release certificate (APK Signature Scheme v2) instead of the shared Android debug certificate:</p>
+              <p><strong>Signer DN:</strong> <code>CN=Steady App, OU=Mobile, O=Business2256, L=Cairo, ST=Cairo, C=EG</code></p>
+              <p>
+                <span class="code-pill">46228072C3384EDC14C611D6E9AC47956021F9F04F0390A8E9A019539A63EA32</span>
+                <button class="chip-btn" type="button" data-copy="46228072C3384EDC14C611D6E9AC47956021F9F04F0390A8E9A019539A63EA32" data-copied-label="Copied ✓">Copy cert SHA-256</button>
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>On this website</summary>
+            <div class="acc-body">
+              <p>This site uses only local HTML, CSS, images, and a tiny zero-dependency <code>site.js</code> enforced by <code>connect-src 'none'</code>. It loads zero third-party scripts, fonts, trackers, or forms. Your interactive preview entries never leave your browser; only your language preference and pilot checklist progress are saved in <code>localStorage</code>. GitHub Pages hosts the site under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub’s privacy statement</a>.</p>
+            </div>
+          </details>
+        </div>
       </section>
       <section>
         <h2>Limits</h2>
         <p>This is an early pilot build, not a security certification or medical product. Do not use it as a substitute for qualified care. Before sharing feedback, remove personal health information and use fictional examples.</p>
       </section>
-      <div class="doc-links"><a href="./">Back to Steady home</a><a href="features.html">Feature list</a><a href="pilot.html">Pilot checklist</a></div>
+      <div class="doc-links"><a href="./">Back to Steady home</a><a href="features.html">Feature list</a><a href="pilot.html">Interactive pilot checklist</a></div>
     </main>
     <footer class="footer wrap"><a class="brand footer-brand" href="./"><img src="assets/brand/steady_icon.png" alt=""><span>steady</span></a><p>Personal reflection and self-regulation, with your choices in your control.</p><a href="features.html">Features →</a></footer>
   </body>

@@ -1,42 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#183f39">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'none'; style-src 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self'; upgrade-insecure-requests">
     <meta name="description" content="Features and current limits in Steady 0.1.24.">
     <title>Features — Steady</title>
     <link rel="icon" type="image/png" href="assets/brand/steady_icon.png">
     <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="topbar">
       <a class="brand" href="./" aria-label="Steady home"><img src="assets/brand/steady_icon.png" alt=""><span>steady</span></a>
-      <nav aria-label="Main navigation"><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="pilot.html">Pilot</a></nav>
+      <div class="topbar-right">
+        <nav aria-label="Main navigation">
+          <a href="features.html" aria-current="page" data-en="Features" data-ar="الميزات">Features</a>
+          <a href="privacy.html" data-en="Privacy" data-ar="الخصوصية">Privacy</a>
+          <a href="pilot.html" data-en="Pilot" data-ar="التجربة">Pilot</a>
+        </nav>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
+      </div>
     </header>
     <main class="doc-page wrap">
-      <p class="eyebrow">Source · v0.1.24 (APK download v0.1.17)</p>
-      <h1>Tools for your own next step.</h1>
-      <p class="doc-lede">Steady is a private companion for reflection and everyday self-regulation. Use the parts that help; leave the rest.</p>
+      <p class="eyebrow">Release-signed · v0.1.24+25</p>
+      <h1 data-en="Tools for your own next step." data-ar="أدوات لخطوتك التالية.">Tools for your own next step.</h1>
+      <p class="doc-lede" data-en="Steady is a private companion for reflection and everyday self-regulation. Expand any section below to explore what shipped in v0.1.24." data-ar="Steady رفيق خاص للتأمل والتنظيم الذاتي اليومي. افتح أي قسم أدناه لاستكشاف ما يقدمه الإصدار v0.1.24.">Steady is a private companion for reflection and everyday self-regulation. Expand any section below to explore what shipped in v0.1.24.</p>
       <section>
         <h2>In v0.1.24</h2>
-        <h3>Dynamic Home</h3><p>Adapts gently to the time of day, whether today's optional check-in exists, and therapist list items — with zero streaks or scores.</p>
-        <h3>Needs vs wants sorter</h3><p>Separate a fair expectation from a replay loop across three buckets (Need, Want, Not mine), four yes/no checks, a bilingual EN/AR calm script picker, a 10-minute pause timer, parked side quests, and a locked Therapist list. Limited to 3 items per bucket and 3 entries per day.</p>
-        <h3>Loop Interrupt</h3><p>A short, optional flow to notice a repeating pull and choose a next action. You can leave without saving, and saving loop records can be turned off.</p>
-        <h3>Journal, patterns &amp; progress</h3><p>Quick notes, guided reflections, personal tags, and descriptive weekly views with no streaks, scores, or diagnosis labels.</p>
-        <h3>Treatment Log &amp; Visit summary PDF</h3><p>Optional check-ins, medication records, event markers, and a one-page Arabic/English PDF now including your Needs &amp; wants Therapist list.</p>
-        <h3>Improved tour &amp; reminders</h3><p>A 4-step skippable walkthrough with an inline EN/AR toggle (replayable from Settings). Optional reminders rotate warm, lock-screen-private prompts for hard days, include a midday anchor option, a test notification button, and tap routing directly to the tool.</p>
-        <h3>Encrypted backup &amp; Rust core</h3><p>Passphrase-protected backup &amp; restore (PBKDF2-HMAC-SHA256 + AES-256-GCM) plus a zero-dependency pure-Rust core crate with safe Dart fallback.</p>
-        <h3>English &amp; Arabic (RTL)</h3><p>Live English / العربية switcher with automatic right-to-left layout and bundled Noto Sans Arabic font.</p>
+        <div class="accordion">
+          <details open>
+            <summary>Dynamic Home &amp; Needs vs wants sorter</summary>
+            <div class="acc-body">Home adapts gently to time of day, today’s optional check-in, and Therapist list items — with zero streaks or scores. Needs vs wants separates a fair expectation from a replay loop across three buckets (Need, Want, Not mine), four yes/no checks, a bilingual EN/AR calm script picker, a 10-minute pause timer, parked side quests, and a locked Therapist list (3 items per bucket, 3 entries per day).</div>
+          </details>
+          <details>
+            <summary>Loop Interrupt, Journal &amp; personal tags</summary>
+            <div class="acc-body">Loop Interrupt offers a short, optional flow to notice a repeating pull and choose a next action; you can leave without saving or disable loop records entirely. Journal supports quick notes, guided reflections, personal tags, search/filtering, and hiding selected notes from summaries.</div>
+          </details>
+          <details>
+            <summary>Treatment Log &amp; bilingual Visit summary PDF</summary>
+            <div class="acc-body">Record optional check-ins, medication details, and event markers. Export a one-page English or Arabic Visit summary PDF that now includes your Needs &amp; wants Therapist list. Steady does not interpret data or recommend medication changes.</div>
+          </details>
+          <details>
+            <summary>4-step tour, rotating reminders &amp; RTL Arabic</summary>
+            <div class="acc-body">A 4-step skippable walkthrough with an inline EN/AR toggle (replayable from Settings). Optional local reminders rotate warm, lock-screen-private prompts for hard days, add a midday anchor option, and include a test notification button. Full RTL layout ships with bundled Noto Sans Arabic font.</div>
+          </details>
+          <details>
+            <summary>Encrypted backup, Rust core &amp; release signing</summary>
+            <div class="acc-body">Passphrase-protected backup &amp; restore (PBKDF2-HMAC-SHA256 + AES-256-GCM), a zero-dependency Rust core crate with safe Dart fallback, Android 12+ backup exclusion rules, split-ABI APKs (~22–26 MB), and APK Signature Scheme v2 release signing.</div>
+          </details>
+        </div>
       </section>
       <section>
         <h2>Not in this build</h2>
-        <ul><li>Signed v0.1.24 APK (live download is still v0.1.17 until keystore signing is run)</li><li>Automatic cloud sync</li><li>Diagnosis, clinical interpretation, or medication advice</li></ul>
+        <ul>
+          <li>Automatic cloud sync (backups are manual and passphrase-encrypted)</li>
+          <li>Diagnosis, clinical interpretation, or medication advice</li>
+          <li>Downloadable Windows desktop installer</li>
+        </ul>
       </section>
       <div class="doc-callout"><p>Steady supports personal reflection and self-regulation. It does not diagnose or treat a condition, replace qualified care, or provide crisis support.</p></div>
-      <div class="doc-links"><a href="./">Back to Steady home</a><a href="privacy.html">Privacy overview</a><a href="pilot.html">Pilot checklist</a></div>
+      <div class="doc-links">
+        <a href="https://github.com/Business2256/steady-downloads/raw/refs/heads/main/Steady-Android-v0.1.24-arm64-v8a.apk">Download v0.1.24 APK (arm64-v8a) ↗</a>
+        <a href="./">Back to Steady home</a>
+        <a href="privacy.html">Privacy overview</a>
+        <a href="pilot.html">Interactive pilot checklist</a>
+      </div>
     </main>
     <footer class="footer wrap"><a class="brand footer-brand" href="./"><img src="assets/brand/steady_icon.png" alt=""><span>steady</span></a><p>Use what helps; return to your day at your own pace.</p><a href="privacy.html">Privacy information →</a></footer>
   </body>
