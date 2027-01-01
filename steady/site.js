@@ -39,26 +39,7 @@
     revealEls.forEach((el) => el.classList.add('visible'));
   }
 
-  /* ---------------- 3. Copy to clipboard buttons ---------------- */
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const original = btn.textContent;
-    btn.addEventListener('click', async () => {
-      const text = btn.getAttribute('data-copy') || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.classList.add('copied');
-        btn.textContent = btn.getAttribute('data-copied-label') || 'Copied ✓';
-      } catch {
-        btn.textContent = 'Copy manually';
-      }
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        btn.textContent = original;
-      }, 1800);
-    });
-  });
-
-  /* ---------------- 4. Hero breathing mark interactive cue ---------------- */
+  /* ---------------- 3. Hero breathing mark interactive cue ---------------- */
   const heroMark = document.getElementById('hero-mark');
   const heroCaption = document.getElementById('hero-mark-caption');
   const cuesEn = [

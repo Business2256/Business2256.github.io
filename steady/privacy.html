@@ -36,28 +36,23 @@
             <summary>Inside the Android app</summary>
             <div class="acc-body">
               <ul>
-                <li>Journal entries, loop records, tags, Needs vs wants items, check-ins, and medication records stay in an AES-256-GCM encrypted local vault and are included in Delete everything.</li>
+                <li>Journal entries, loop records, tags, Needs vs wants items, check-ins, and medication records stay encrypted on your device and are included in Delete everything.</li>
                 <li>Optional app lock asks for device biometrics/PIN and blocks screenshots and app-switcher previews on Android.</li>
                 <li>Daily reminders are optional, scheduled locally, and hidden on the lock screen by default.</li>
-                <li>Manual backups are passphrase-encrypted (PBKDF2-HMAC-SHA256 + AES-256-GCM). Android cloud backups and device transfers are explicitly excluded in the manifest.</li>
+                <li>Manual backups are encrypted with your own passphrase. Automatic cloud backups and device transfers are turned off.</li>
               </ul>
             </div>
           </details>
           <details>
-            <summary>Release signing &amp; APK verification</summary>
+            <summary>Release signing</summary>
             <div class="acc-body">
-              <p>Starting with <code>v0.1.24</code>, distributed APKs are signed with a private release certificate (APK Signature Scheme v2) instead of the shared Android debug certificate:</p>
-              <p><strong>Signer DN:</strong> <code>CN=Steady App, OU=Mobile, O=Business2256, L=Cairo, ST=Cairo, C=EG</code></p>
-              <p>
-                <span class="code-pill">46228072C3384EDC14C611D6E9AC47956021F9F04F0390A8E9A019539A63EA32</span>
-                <button class="chip-btn" type="button" data-copy="46228072C3384EDC14C611D6E9AC47956021F9F04F0390A8E9A019539A63EA32" data-copied-label="Copied ✓">Copy cert SHA-256</button>
-              </p>
+              <p>Starting with <code>v0.1.24</code>, Android builds are signed with a private release key instead of the shared Android debug certificate.</p>
             </div>
           </details>
           <details>
             <summary>On this website</summary>
             <div class="acc-body">
-              <p>This site uses only local HTML, CSS, images, and a tiny zero-dependency <code>site.js</code> enforced by <code>connect-src 'none'</code>. It loads zero third-party scripts, fonts, trackers, or forms. Your interactive preview entries never leave your browser; only your language preference and pilot checklist progress are saved in <code>localStorage</code>. GitHub Pages hosts the site under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub’s privacy statement</a>.</p>
+              <p>This site uses only local static files and runs strictly in your browser with no external scripts, analytics, trackers, or forms. Preview entries never leave your browser; only your language choice and pilot checklist progress are saved locally in your browser. GitHub Pages hosts the site under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub’s privacy statement</a>.</p>
             </div>
           </details>
         </div>
