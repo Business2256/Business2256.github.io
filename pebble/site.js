@@ -1,6 +1,7 @@
 (function () {
   var THEMES = ['sage', 'sand', 'pine'];
   var LABELS = { sage: 'Sage Mist', sand: 'Warm Sand', pine: 'Deep Pine' };
+  var COLORS = { sage: '#f3f5f0', sand: '#f8f2e8', pine: '#0f1715' };
   var STORAGE_KEY = 'pebble-theme';
 
   function applyTheme(name) {
@@ -8,6 +9,10 @@
     document.documentElement.setAttribute('data-theme', name);
     var toggle = document.getElementById('theme-toggle');
     if (toggle) toggle.textContent = LABELS[name];
+    var sub = document.getElementById('phone-theme-label');
+    if (sub) sub.textContent = 'Offline · ' + LABELS[name];
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', COLORS[name]);
     try { localStorage.setItem(STORAGE_KEY, name); } catch (_) {}
   }
 
@@ -31,12 +36,49 @@
     });
   }
 
+  // Scroll progress bar
   var bar = document.querySelector('.scroll-progress');
   if (bar) {
     window.addEventListener('scroll', function () {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + '%' : '0%';
     }, { passive: true });
+  }
+
+  // Interactive phone preview tabs
+  var tabs = document.querySelectorAll('.phone-tab[data-tab]');
+  var panels = document.querySelectorAll('.phone-panel[data-panel]');
+  function setPhoneTab(name) {
+    for (var t = 0; t < tabs.length; t++) {
+      var active = tabs[t].getAttribute('data-tab') === name;
+      tabs[t].classList.toggle('is-active', active);
+      tabs[t].setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+    for (var p = 0; p < panels.length; p++) {
+      var match = panels[p].getAttribute('data-panel') === name;
+      if (match) panels[p].removeAttribute('hidden');
+      else panels[p].setAttribute('hidden', '');
+    }
+  }
+  for (var k = 0; k < tabs.length; k++) {
+    tabs[k].addEventListener('click', function () {
+      setPhoneTab(this.getAttribute('data-tab'));
+    });
+  }
+
+  // Copy CLI snippet
+  var copyBtn = document.getElementById('copy-cli');
+  var cliCode = document.getElementById('cli-code');
+  if (copyBtn && cliCode) {
+    copyBtn.addEventListener('click', function () {
+      var raw = cliCode.textContent.replace(/^\$ /gm, '').trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(function () {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function () {});
+      }
+    });
   }
 
   // Offline Dijkstra shortest-loss route preview (mirrors pebble-core)
@@ -68,8 +110,8 @@
 
     for (var step = 0; step < 6; step++) {
       var u = -1;
-      for (var k = 0; k < 6; k++) {
-        if (!used[k] && (u === -1 || dist[k] < dist[u])) u = k;
+      for (var n = 0; n < 6; n++) {
+        if (!used[n] && (u === -1 || dist[n] < dist[u])) u = n;
       }
       if (u === -1 || u === goal) break;
       used[u] = true;
@@ -84,8 +126,8 @@
     var hops = [];
     for (var cur = goal; cur !== -1; cur = prev[cur]) hops.unshift(HUBS[cur]);
     var loss = fromExt === toExt ? 0 : dist[goal];
-    var extra = fromExt === 'bin' ? ', lossless Hex fallback' : '';
-    return fromExt.toUpperCase() + ' → ' + hops.join(' → ') + ' → ' + toExt.toUpperCase() + ' (loss: ' + loss + extra + ')';
+    var extra = fromExt === 'bin' ? ' · lossless Hex fallback' : '';
+    return fromExt.toUpperCase() + ' → ' + hops.join(' → ') + ' → ' + toExt.toUpperCase() + '\nloss score: ' + loss + extra;
   }
 
   var fromSel = document.getElementById('route-from');
