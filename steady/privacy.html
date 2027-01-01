@@ -17,12 +17,12 @@
       <nav aria-label="Main navigation"><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="pilot.html">Pilot</a></nav>
     </header>
     <main class="doc-page wrap">
-      <p class="eyebrow">Privacy overview · v0.1.14</p>
+      <p class="eyebrow">Privacy overview · v0.1.24</p>
       <h1>Your entries stay on your device.</h1>
       <p class="doc-lede">Steady is built as a local-first app. This release has no account, cloud sync, analytics, ads, or app network service.</p>
       <section>
         <h2>Inside the app</h2>
-        <ul><li>Journal entries, loop records, tags, check-ins, and medication records are kept in an encrypted local vault.</li><li>An optional app lock asks for your device authentication. It is separate from the vault encryption.</li><li>Daily reminders are optional, scheduled locally, and use generic text. Steady asks for notification permission only after you enable the reminder.</li><li>There is no Google Drive backup or recovery path in this build. If the device and its secure key are lost, the app data cannot be restored.</li></ul>
+        <ul><li>Journal entries, loop records, tags, Needs vs wants items, check-ins, and medication records are kept in an AES-256-GCM encrypted local vault and included in Delete everything.</li><li>An optional app lock asks for your device authentication and enables screenshot/snapshot blocking on Android.</li><li>Daily reminders are optional, scheduled locally, and hidden on the lock screen by default.</li><li>v0.1.24 adds passphrase-encrypted backup &amp; restore (PBKDF2-HMAC-SHA256 + AES-256-GCM). Android cloud backups and device transfers are explicitly excluded in the manifest.</li></ul>
       </section>
       <section>
         <h2>On this website</h2>
