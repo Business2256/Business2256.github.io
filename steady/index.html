@@ -175,54 +175,141 @@
           </div>
           <div class="feature-grid">
             <article class="feature-card" data-cat="daily">
-              <span class="feature-number">01</span>
+              <div class="card-top"><span class="feature-number">01</span><span class="card-pill">Daily</span></div>
               <h3>Needs vs wants</h3>
-              <p>Separate fair expectations from replay loops across three buckets (Need, Want, Not mine) with a calm script picker and pause timer.</p>
+              <p>Separate fair expectations from replay loops across three calm buckets with a script picker and pause timer.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Need: fair to name clearly and care for.">Need</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Want: nice to have, no urgency required.">Want</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Not mine: safe to set down and step back.">Not mine</button>
+                <div class="card-mini-out">Need: fair to name clearly and care for.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Includes 4 yes/no checks, a bilingual calm script picker, parked side quests, and a locked Therapist list (3 items/bucket).</span><a href="#try">Open live sorter ↑</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="daily">
-              <span class="feature-number">02</span>
+              <div class="card-top"><span class="feature-number">02</span><span class="card-pill">Daily</span></div>
               <h3>Interrupt a loop</h3>
-              <p>Pause and notice a repeating pull. Choose a next action if you want, leave without saving, or turn off loop records completely.</p>
+              <p>Pause and notice a repeating pull. Choose a next action if you want, or leave without saving anything.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Notice: name the pull in plain words.">1. Notice</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Pause: give yourself one breath first.">2. Pause</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Choose: one small step or exit unsaved.">3. Choose</button>
+                <div class="card-mini-out">Notice: name the pull in plain words.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Saving loop records is optional and can be disabled completely in Settings.</span><a href="#try">Try the 24s reset ↑</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="daily">
-              <span class="feature-number">03</span>
+              <div class="card-top"><span class="feature-number">03</span><span class="card-pill">Daily</span></div>
               <h3>Journal in your way</h3>
-              <p>Quick notes, guided reflections, or daily reflections. Search, filter, edit, delete, and hide selected notes from summaries.</p>
+              <p>Quick notes, guided reflections, or daily reflections. Search, filter, edit, delete, or hide from summaries.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Quick note: one honest sentence is enough.">Quick</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Guided: gentle prompts when words feel stuck.">Guided</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Private: hide any entry from summaries.">Hidden</button>
+                <div class="card-mini-out">Quick note: one honest sentence is enough.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Personal tags let you organize entries in your own words — never imposed labels or scores.</span><a href="features.html">All feature details →</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="daily">
-              <span class="feature-number">04</span>
+              <div class="card-top"><span class="feature-number">04</span><span class="card-pill">Daily</span></div>
               <h3>Treatment log &amp; PDF</h3>
-              <p>Optional check-ins, medication details, and event markers, exported as a clean one-page bilingual Visit summary PDF.</p>
+              <p>Optional check-ins, medication details, and event markers, exported as a clean one-page bilingual PDF.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Check-in: optional daily note without streaks.">Check-in</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Meds: doses, start/stop dates, and notes.">Meds</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="PDF: one-page EN/AR summary with Therapist list.">Visit PDF</button>
+                <div class="card-mini-out">Check-in: optional daily note without streaks.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Export uses Android’s Storage Access Framework so no broad storage permission is needed.</span><a href="features.html">See PDF details →</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="privacy">
-              <span class="feature-number">05</span>
+              <div class="card-top"><span class="feature-number">05</span><span class="card-pill">Privacy</span></div>
               <h3>Encrypted local vault</h3>
-              <p>Records stay on your device with AES-256-GCM encryption and a key held in device secure storage. Zero accounts or tracking.</p>
+              <p>Records stay on your device with AES-256-GCM encryption and zero accounts, ads, or INTERNET permission.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Encryption: AES-256-GCM with secure key storage.">AES-256-GCM</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Network: zero INTERNET permission in the manifest.">Offline</button>
+                <div class="card-mini-out">Encryption: AES-256-GCM with secure key storage.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Backed by a zero-dependency pure-Rust core crate with a safe Dart fallback.</span><a href="privacy.html">Inspect privacy overview →</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="privacy">
-              <span class="feature-number">06</span>
+              <div class="card-top"><span class="feature-number">06</span><span class="card-pill">Privacy</span></div>
               <h3>Passphrase backup</h3>
-              <p>Export and restore passphrase-encrypted backups (PBKDF2-HMAC-SHA256 + AES-256-GCM). Android cloud backups are excluded.</p>
+              <p>Export and restore passphrase-encrypted backups manually. Android cloud backups are explicitly excluded.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Export: PBKDF2-HMAC-SHA256 + AES-256-GCM file.">Export</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Restore: unlock with your own passphrase anytime.">Restore</button>
+                <div class="card-mini-out">Export: PBKDF2-HMAC-SHA256 + AES-256-GCM file.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Android 12+ <code>dataExtractionRules</code> keep your private vault out of cloud backups and device transfers.</span><a href="privacy.html">See signing &amp; backup →</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="privacy">
-              <span class="feature-number">07</span>
+              <div class="card-top"><span class="feature-number">07</span><span class="card-pill">Privacy</span></div>
               <h3>App lock &amp; screen shield</h3>
-              <p>Optionally lock Steady with biometrics or device PIN and block screenshots and app-switcher previews on Android.</p>
+              <p>Lock Steady with biometrics or device PIN and block screenshots and app-switcher previews on Android.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Biometric / PIN: optional gate when reopening.">Lock on</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="FLAG_SECURE: blocks screenshots &amp; recents preview.">Shield</button>
+                <div class="card-mini-out">Biometric / PIN: optional gate when reopening.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Also pairs with one-tap Delete everything inside Settings if you ever want a fresh start.</span><a href="pilot.html">Test on pilot checklist →</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="comfort">
-              <span class="feature-number">08</span>
+              <div class="card-top"><span class="feature-number">08</span><span class="card-pill">Language</span></div>
               <h3>English &amp; Arabic RTL</h3>
-              <p>Switch live between English, Egyptian Arabic, and Standard Arabic with bundled Noto Sans Arabic font and full RTL mirroring.</p>
+              <p>Switch live between English, Egyptian Arabic, and Standard Arabic with bundled Noto Sans Arabic font.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-set-lang="en" data-mini-msg="Page switched to English (LTR).">English</button>
+                <button class="card-mini-chip" type="button" data-set-lang="ar" data-mini-msg="تم تحويل الصفحة إلى العربية (RTL).">العربية</button>
+                <div class="card-mini-out">Tap to switch this whole page live.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Layouts mirror cleanly for right-to-left reading, including localized dates and Arabic reminders.</span><a href="features.html">Explore localization →</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="comfort">
-              <span class="feature-number">09</span>
+              <div class="card-top"><span class="feature-number">09</span><span class="card-pill">Comfort</span></div>
               <h3>Quiet local reminders</h3>
-              <p>Rotating prompts for hard days and a midday anchor option, kept private on the lock screen and controlled from Settings.</p>
+              <p>Rotating prompts for hard days and a midday anchor option, kept private on the lock screen.</p>
+              <div class="card-mini">
+                <button class="card-mini-chip active" type="button" data-mini-msg="Lock screen: “Private reminder — unlock to view.”">Locked</button>
+                <button class="card-mini-chip" type="button" data-mini-msg="Inside: “Hard day? One honest sentence is enough.”">Unlocked</button>
+                <div class="card-mini-out">Lock screen: “Private reminder — unlock to view.”</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Includes a built-in test notification button and tap routing directly to the relevant tool.</span><a href="#try">Preview notifications ↑</a></div></div></div>
             </article>
+
             <article class="feature-card" data-cat="comfort">
-              <span class="feature-number">10</span>
+              <div class="card-top"><span class="feature-number">10</span><span class="card-pill">Comfort</span></div>
               <h3>4-step skippable tour</h3>
-              <p>A concise walkthrough with an inline EN/AR toggle on first run. Skip anytime or replay later from Settings.</p>
+              <p>A concise walkthrough with an inline EN/AR toggle on first run. Skip anytime or replay from Settings.</p>
+              <div class="card-mini">
+                <div class="tour-dots" role="group" aria-label="Tour step preview">
+                  <button class="tour-dot active" type="button" aria-label="Step 1" data-step-text="Step 1/4: Choose English or العربية right away."></button>
+                  <button class="tour-dot" type="button" aria-label="Step 2" data-step-text="Step 2/4: See how local-first privacy works."></button>
+                  <button class="tour-dot" type="button" aria-label="Step 3" data-step-text="Step 3/4: Meet Needs vs wants, Journal &amp; Check-ins."></button>
+                  <button class="tour-dot" type="button" aria-label="Step 4" data-step-text="Step 4/4: Optional reminders &amp; app lock — your call."></button>
+                </div>
+                <div class="card-mini-out">Step 1/4: Choose English or العربية right away.</div>
+              </div>
+              <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
+              <div class="card-drawer"><div><div class="card-drawer-inner"><span>Either choice (complete or skip) is remembered, and you can replay it anytime in Settings.</span><a href="pilot.html">Start pilot checklist →</a></div></div></div>
             </article>
           </div>
         </div>

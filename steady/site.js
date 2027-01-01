@@ -472,4 +472,71 @@
       applyLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
     });
   }
+  /* ---------------- 13. Interactive cards: spotlight, 3D tilt, expand ---------------- */
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer =
+    window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+  const tiltCards = document.querySelectorAll('.feature-card, .mode-card');
+  if (!prefersReduced && finePointer) {
+    tiltCards.forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = x / rect.width;
+        const py = y / rect.height;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        card.style.setProperty('--ry', `${((px - 0.5) * 6).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  document.querySelectorAll('.feature-card').forEach((card) => {
+    const toggleBtn = card.querySelector('.card-toggle-btn');
+    const toggleCard = () => {
+      const expanded = card.classList.toggle('expanded');
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-expanded', String(expanded));
+        const lbl = toggleBtn.querySelector('.lbl');
+        if (lbl) lbl.textContent = expanded ? 'Show less' : 'Try & inspect';
+      }
+    };
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, .card-mini-chip, .tour-dot')) return;
+      toggleCard();
+    });
+  });
+
+  /* Inline mini-widget chip selectors inside cards */
+  document.querySelectorAll('.card-mini').forEach((mini) => {
+    const out = mini.querySelector('.card-mini-out');
+    mini.querySelectorAll('[data-mini-msg]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        mini.querySelectorAll('[data-mini-msg]').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        if (out) out.textContent = chip.getAttribute('data-mini-msg') || '';
+        if (chip.getAttribute('data-set-lang') && typeof applyLang === 'function') {
+          applyLang(chip.getAttribute('data-set-lang'));
+        }
+      });
+    });
+    const dots = mini.querySelectorAll('.tour-dot');
+    if (dots.length && out) {
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          dots.forEach((d) => d.classList.remove('active'));
+          dot.classList.add('active');
+          out.textContent = dot.getAttribute('data-step-text') || '';
+        });
+      });
+    }
+  });
 })();
