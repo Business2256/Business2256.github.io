@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="sage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self'; upgrade-insecure-requests">
+    <meta name="description" content="Features and current limits in Pebble v0.1.0.">
+    <title>Features — Pebble</title>
+    <link rel="icon" type="image/png" href="assets/brand/pebble_icon.png">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pebble home"><img src="assets/brand/pebble_icon.png" alt=""><span>pebble</span></a>
+      <div class="topbar-right">
+        <nav aria-label="Main navigation">
+          <a href="features.html" aria-current="page">Features</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/Business2256/Pebble-">GitHub ↗</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">Sage Mist</button>
+      </div>
+    </header>
+    <main class="doc-page wrap">
+      <p class="eyebrow">Release v0.1.0 · Zero external crates</p>
+      <h1>Tools that stay out of your way.</h1>
+      <p class="doc-lede">Pebble combines a zero-dependency Rust core (<code>pebble-core</code> + <code>pebble-cli</code>) with a 41 KB, zero-permission Android app. Expand any section below to see what shipped in v0.1.0.</p>
+      <section>
+        <h2>In v0.1.0</h2>
+        <div class="accordion">
+          <details open>
+            <summary>Magic-byte &amp; ZIP container detection (40 formats)</summary>
+            <div class="acc-body">Detects images (PNG, JPEG, GIF, BMP, WebP, TIFF, ICO, PPM, HEIF, AVIF, PSD), SVG, PDF, DOCX, ODT, EPUB, XLSX, ODS, PPTX, ODP, RTF, Markdown, HTML, CSV/TSV, JSON/YAML/TOML/XML/INI, ZIP/TAR/TAR.GZ/7z/RAR, STL/OBJ/GLB 3D meshes, and binary/hex fallback by reading signatures and ZIP local file entries.</div>
+          </details>
+          <details>
+            <summary>No-loss zoom planner &amp; canvas</summary>
+            <div class="acc-body">Vector, document, table, code, and 3D mesh content re-render natively at target scale with zero raster blur. Raster images use a lossless mip pyramid below 100% and lock to level-0 source pixels with nearest-neighbor sampling past 100%.</div>
+          </details>
+          <details>
+            <summary>Universal all-to-all conversion with Dijkstra routing</summary>
+            <div class="acc-body">Maps every format through six canonical IR hubs (<code>ImageIR</code>, <code>DocumentIR</code>, <code>TableIR</code>, <code>DataIR</code>, <code>MeshIR</code>, <code>ArchiveIR</code>) and runs Dijkstra’s algorithm to find the lowest semantic-loss path. Unknown or hard binary files fall back losslessly via Hex → Document/PDF.</div>
+          </details>
+          <details>
+            <summary>Merger (multi-page PDF &amp; in-memory archives)</summary>
+            <div class="acc-body">Combine mixed documents and images into a single multi-page PDF 1.4 file, or merge ZIP and TAR archives strictly in memory with automatic filename deduplication.</div>
+          </details>
+          <details>
+            <summary>Document Scanner (Crisp / B&amp;W / Soft)</summary>
+            <div class="acc-body">Percentile auto-levels presets tuned for receipts, notes, and pages. On Android, captures photos through <code>MediaStore.ACTION_IMAGE_CAPTURE</code> with zero <code>CAMERA</code> permission.</div>
+          </details>
+          <details>
+            <summary>Text Extractor &amp; binary ASCII string carving</summary>
+            <div class="acc-body">Extracts readable text from HTML/XML/SVG, PDF literal streams, ZIP/TAR archives, and plain text — and carves contiguous printable ASCII strings from arbitrary binary payloads.</div>
+          </details>
+        </div>
+      </section>
+      <section>
+        <h2>Planned for v0.2.0</h2>
+        <ul>
+          <li>Full-resolution camera capture on Android via <code>FileProvider</code> (still zero <code>CAMERA</code> permission)</li>
+          <li>DEFLATE decompression in <code>pebble-core</code> for compressed OOXML/EPUB entries</li>
+          <li>Direct JNI/UniFFI link once the Android NDK is integrated</li>
+        </ul>
+      </section>
+      <div class="doc-links">
+        <a href="https://github.com/Business2256/Pebble-/raw/refs/heads/main/dist/Pebble-Android-v0.1.0.apk">Download v0.1.0 APK ↓</a>
+        <a href="./">Back to Pebble home</a>
+        <a href="privacy.html">Privacy &amp; permissions</a>
+      </div>
+    </main>
+    <footer class="footer wrap">
+      <a class="brand footer-brand" href="./"><img src="assets/brand/pebble_icon.png" alt=""><span>pebble</span></a>
+      <p>Part of the <a href="../">Business2256 portfolio</a></p>
+      <a href="privacy.html">Privacy →</a>
+    </footer>
+  </body>
+</html>

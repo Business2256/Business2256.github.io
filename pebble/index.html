@@ -1,102 +1,125 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="sage">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7f2">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'none'; style-src 'self'; upgrade-insecure-requests">
-    <meta name="description" content="Pebble — a simple, soft, calm, offline, zero-permission file viewer, converter, merger, document scanner, and text extractor.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; connect-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self'; upgrade-insecure-requests">
+    <meta name="description" content="Pebble — a simple, soft, calm, offline, zero-permission file viewer, converter, merger, scanner, and text extractor.">
     <title>Pebble — Calm, offline, zero-permission file companion</title>
-    <link rel="stylesheet" href="pebble.css">
+    <link rel="icon" type="image/png" href="assets/brand/pebble_icon.png">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="topbar">
-      <a class="brand" href="../"><span class="brand-dot">●</span><span>Pebble</span></a>
-      <nav aria-label="Pebble navigation">
-        <a href="#features">Features</a>
-        <a href="#tools">Tools</a>
-        <a href="#cli">Rust CLI</a>
-        <a href="https://github.com/Business2256/Pebble-">Source ↗</a>
-      </nav>
+      <a class="brand" href="./" aria-label="Pebble home"><img src="assets/brand/pebble_icon.png" alt=""><span>pebble</span></a>
+      <div class="topbar-right">
+        <nav aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/Business2256/Pebble-">GitHub ↗</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">Sage Mist</button>
+      </div>
     </header>
 
     <main class="wrap">
       <section class="hero">
         <div>
-          <p class="eyebrow">Offline · Zero permissions · Open source</p>
+          <p class="eyebrow">v0.1.0 · Offline · Zero permissions</p>
           <h1>Read any file, <em>calmly.</em></h1>
-          <p class="lede">Pebble is a soft, lightweight, zero-permission Android app and pure-Rust engine inspired by Gander. Open 40 formats with no-loss zoom, convert through a universal IR hub, merge into PDF, scan with the system camera, and extract text — entirely offline.</p>
+          <p class="lede">Pebble is a soft, lightweight, zero-permission Android app and pure-Rust engine inspired by Gander. Open 40 formats with no-loss zoom, convert through a canonical IR hub, merge PDFs, scan with the system camera, and extract text — entirely offline.</p>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/Business2256/Pebble-/raw/refs/heads/main/dist/Pebble-Android-v0.1.0.apk">Download Android APK (v0.1.0) ↓</a>
-            <a class="btn ghost" href="https://github.com/Business2256/Pebble-">View Rust &amp; Android source ↗</a>
+            <a class="btn primary" href="https://github.com/Business2256/Pebble-/raw/refs/heads/main/dist/Pebble-Android-v0.1.0.apk">Download Android APK (41 KB) ↓</a>
+            <a class="btn ghost" href="features.html">Explore features</a>
+            <a class="btn ghost" href="https://github.com/Business2256/Pebble-">Source ↗</a>
           </div>
         </div>
 
-        <aside class="preview-card" aria-label="Pebble themes and zero-permission status">
-          <div class="preview-top">
+        <aside class="device-card" aria-label="Interactive Pebble route and theme preview">
+          <div class="device-head">
             <span>Pebble v0.1.0</span>
             <span>0 Permissions</span>
           </div>
-          <div class="preview-pill">
-            BIN → DocumentIR → PDF (loss: 0, Hex fallback)<br>
-            STL → MeshIR → DocumentIR → PDF (loss: 12)<br>
-            aapt2 dump permissions → none
+          <div class="status-pill">aapt2 dump permissions → (none)</div>
+          <div class="route-sim">
+            <select id="route-from" aria-label="Source format">
+              <option value="bin" selected>bin</option>
+              <option value="stl">stl</option>
+              <option value="csv">csv</option>
+              <option value="png">png</option>
+              <option value="json">json</option>
+              <option value="zip">zip</option>
+              <option value="docx">docx</option>
+            </select>
+            <span>→</span>
+            <select id="route-to" aria-label="Target format">
+              <option value="pdf" selected>pdf</option>
+              <option value="svg">svg</option>
+              <option value="json">json</option>
+              <option value="csv">csv</option>
+              <option value="zip">zip</option>
+              <option value="md">md</option>
+            </select>
           </div>
+          <div id="route-output" class="route-out">BIN → DocumentIR → PDF (loss: 0, lossless Hex fallback)</div>
           <div class="theme-swatches">
-            <div class="swatch sw-sage">Sage Mist<small>#F5F7F2</small></div>
-            <div class="swatch sw-sand">Warm Sand<small>#FBF6EE</small></div>
-            <div class="swatch sw-pine">Deep Pine<small>#141D1B</small></div>
+            <button type="button" class="swatch sw-sage" data-set-theme="sage">Sage Mist<small>#F5F7F2</small></button>
+            <button type="button" class="swatch sw-sand" data-set-theme="sand">Warm Sand<small>#FBF6EE</small></button>
+            <button type="button" class="swatch sw-pine" data-set-theme="pine">Deep Pine<small>#141D1B</small></button>
           </div>
         </aside>
       </section>
 
-      <section class="section" id="features">
-        <h2>Designed for quiet clarity</h2>
+      <section class="section">
+        <h2>Quiet clarity for every file</h2>
         <p class="section-intro">Zero trackers, zero network access, zero storage or camera permissions. Files enter and leave strictly through Android’s system picker and camera intent.</p>
         <div class="grid-3">
           <article class="card">
             <span class="tag">40 Formats</span>
             <h3>Magic-byte detection</h3>
-            <p>Identifies images, SVG, PDF, DOCX, ODT, EPUB, XLSX, ODS, PPTX, CSV/TSV, JSON/YAML/TOML/XML, ZIP/TAR/TAR.GZ, STL/OBJ/GLB 3D meshes, and unknown binaries via header signatures and ZIP container inspection.</p>
+            <p>Identifies images, SVG, PDF, DOCX, ODT, EPUB, XLSX, ODS, PPTX, CSV/TSV, JSON/YAML/TOML/XML, ZIP/TAR/TAR.GZ, STL/OBJ/GLB meshes, and unknown binaries via headers and ZIP containers.</p>
           </article>
           <article class="card">
             <span class="tag">No-loss zoom</span>
             <h3>Sharp at any scale</h3>
-            <p>Vector-native re-rendering keeps documents, SVG, tables, code, and 3D meshes crisp at any zoom. Raster images use a level-0 pyramid with nearest-pixel sampling past 100%.</p>
+            <p>Vector-native re-rendering keeps documents, SVG, tables, code, and 3D meshes crisp at any zoom. Raster images lock to level-0 with nearest-pixel sampling past 100%.</p>
           </article>
           <article class="card">
             <span class="tag">Dijkstra IR hub</span>
             <h3>All-to-all conversion</h3>
-            <p>Routes across six canonical IR hubs (ImageIR, DocumentIR, TableIR, DataIR, MeshIR, ArchiveIR) using shortest-loss paths, with lossless Hex → Document/PDF fallback for hard binaries.</p>
+            <p>Routes across six canonical IR hubs (ImageIR, DocumentIR, TableIR, DataIR, MeshIR, ArchiveIR) using shortest-loss paths, with lossless Hex → Document/PDF fallback.</p>
           </article>
         </div>
       </section>
 
-      <section class="section" id="tools">
+      <section class="section">
         <h2>Built-in offline tools</h2>
         <p class="section-intro">Everything you need for everyday files sits in one calm bottom bar.</p>
         <div class="grid-3">
           <article class="card">
             <span class="tag">Merger</span>
             <h3>PDF &amp; Archive merge</h3>
-            <p>Combine documents and images into a single multi-page PDF, or merge ZIP/TAR archives in memory with automatic path deduplication.</p>
+            <p>Combine documents and images into a multi-page PDF, or merge ZIP/TAR archives in memory with automatic path deduplication.</p>
           </article>
           <article class="card">
             <span class="tag">Scanner</span>
             <h3>Zero-permission capture</h3>
-            <p>Launches the system camera intent (no CAMERA permission required) and applies pure-Rust/offline auto-levels presets: Crisp, B&amp;W, and Soft.</p>
+            <p>Launches the system camera intent (no CAMERA permission) and applies pure offline auto-levels presets: Crisp, B&amp;W, and Soft.</p>
           </article>
           <article class="card">
             <span class="tag">Extractor</span>
             <h3>Text &amp; ASCII carving</h3>
-            <p>Pulls readable text from documents, markup, and ZIP/TAR archives — and carves printable ASCII strings straight out of binary files.</p>
+            <p>Extracts readable text from documents, markup, and ZIP/TAR archives — and carves printable ASCII strings out of binary files.</p>
           </article>
         </div>
       </section>
 
-      <section class="section" id="cli">
-        <h2>Zero-dependency Rust core &amp; CLI</h2>
+      <section class="section">
+        <h2>Pure-Rust core &amp; CLI</h2>
         <p class="section-intro">Both <code>pebble-core</code> and <code>pebble-cli</code> compile with pure Rust <code>std</code> and zero external crates.</p>
         <pre class="code-block">cargo test --workspace
 pebble detect report.docx
@@ -109,9 +132,10 @@ pebble extract firmware.bin</pre>
       </section>
     </main>
 
-    <footer class="wrap">
-      <span>Pebble · Part of the <a href="../">Business2256 portfolio</a></span>
-      <span>MIT License · Built offline with zero permissions</span>
+    <footer class="footer wrap">
+      <a class="brand footer-brand" href="./"><img src="assets/brand/pebble_icon.png" alt=""><span>pebble</span></a>
+      <p>Part of the <a href="../">Business2256 portfolio</a> · MIT License</p>
+      <a href="privacy.html">Zero-permission details →</a>
     </footer>
   </body>
 </html>
