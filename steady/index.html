@@ -160,20 +160,36 @@
         </div>
       </section>
 
-      <section class="feature-section" id="how" aria-labelledby="how-title">
+      <section class="feature-section tour-mode" id="how" aria-labelledby="how-title">
         <div class="wrap reveal">
-          <div class="section-heading">
-            <p class="eyebrow" data-en="A few gentle tools" data-ar="أدوات هادئة">A few gentle tools</p>
-            <h2 id="how-title" data-en="Start where you are." data-ar="ابدأ من حيث أنت.">Start where you are.</h2>
-            <p data-en="Filter by what matters to you. No scores to chase and no perfect routine to keep." data-ar="صفِّ الأدوات حسب ما يهمك. لا نقاط للمطاردة ولا روتين مثالي للالتزام به.">Filter by what matters to you. No scores to chase and no perfect routine to keep.</p>
+          <div class="tour-toolbar">
+            <div class="section-heading" style="margin-bottom:0;">
+              <p class="eyebrow" data-en="Interactive card tour" data-ar="جولة تفاعلية بالبطاقات">Interactive card tour</p>
+              <h2 id="how-title" data-en="Take a gentle tour." data-ar="خذ جولة هادئة.">Take a gentle tour.</h2>
+              <p data-en="Swipe, tap the numbered steps, or switch to Grid view anytime. Every card lets you try a tiny piece live." data-ar="اسحب البطاقة أو اضغط على الأرقام أو بدّل إلى عرض الشبكة في أي وقت.">Swipe, tap the numbered steps, or switch to Grid view anytime. Every card lets you try a tiny piece live.</p>
+            </div>
+            <div class="tour-view-switch" role="group" aria-label="View mode">
+              <button id="view-tour-btn" class="tour-view-btn active" type="button" data-en="Tour view" data-ar="عرض الجولة">Tour view</button>
+              <button id="view-grid-btn" class="tour-view-btn" type="button" data-en="Grid view" data-ar="عرض الشبكة">Grid view</button>
+            </div>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filter Steady tools">
+
+          <div class="tour-chrome" aria-live="polite">
+            <div class="tour-status-row">
+              <span id="tour-counter" class="tour-counter">Card 01 of 10</span>
+              <span class="tour-hint" data-en="Swipe or use ← / → keys" data-ar="اسحب أو استخدم الأسهم">Swipe or use ← / → keys</span>
+            </div>
+            <div class="tour-progress-track" aria-hidden="true"><div id="tour-progress-fill" class="tour-progress-fill"></div></div>
+            <div id="tour-step-pills" class="tour-step-pills" role="group" aria-label="Jump to card"></div>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter Steady tools" style="display:none;">
             <button class="chip-btn active" type="button" data-filter="all" data-en="All tools" data-ar="كل الأدوات">All tools</button>
             <button class="chip-btn" type="button" data-filter="daily" data-en="Daily tools" data-ar="أدوات يومية">Daily tools</button>
             <button class="chip-btn" type="button" data-filter="privacy" data-en="Privacy &amp; backup" data-ar="الخصوصية والنسخ">Privacy &amp; backup</button>
             <button class="chip-btn" type="button" data-filter="comfort" data-en="Language &amp; comfort" data-ar="اللغة والراحة">Language &amp; comfort</button>
           </div>
-          <div class="feature-grid">
+          <div id="feature-grid" class="feature-grid">
             <article class="feature-card" data-cat="daily">
               <div class="card-top"><span class="feature-number">01</span><span class="card-pill">Daily</span></div>
               <h3>Needs vs wants</h3>
@@ -311,6 +327,10 @@
               <div class="card-toggle-row"><button class="card-toggle-btn" type="button" aria-expanded="false"><span class="lbl">Try &amp; inspect</span><span class="plus">+</span></button></div>
               <div class="card-drawer"><div><div class="card-drawer-inner"><span>Either choice (complete or skip) is remembered, and you can replay it anytime in Settings.</span><a href="pilot.html">Start pilot checklist →</a></div></div></div>
             </article>
+          </div>
+          <div class="tour-nav" aria-label="Tour card controls">
+            <button id="tour-prev" class="button quiet" type="button" data-en="← Previous" data-ar="السابقة →">← Previous</button>
+            <button id="tour-next" class="button primary" type="button" data-en="Next card →" data-ar="البطاقة التالية ←">Next card →</button>
           </div>
         </div>
       </section>

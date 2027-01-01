@@ -539,4 +539,133 @@
       });
     }
   });
+  /* ---------------- 14. Guided Feature Card Tour Deck ---------------- */
+  const featureSection = document.getElementById('how');
+  const tourGrid = document.getElementById('feature-grid');
+  const tourCards = Array.from(document.querySelectorAll('#feature-grid .feature-card'));
+  const tourPillsWrap = document.getElementById('tour-step-pills');
+  const tourCounter = document.getElementById('tour-counter');
+  const tourProgressFill = document.getElementById('tour-progress-fill');
+  const tourPrevBtn = document.getElementById('tour-prev');
+  const tourNextBtn = document.getElementById('tour-next');
+  const viewTourBtn = document.getElementById('view-tour-btn');
+  const viewGridBtn = document.getElementById('view-grid-btn');
+  const filterBar = document.querySelector('.filter-bar');
+
+  if (featureSection && tourGrid && tourCards.length) {
+    let tourIdx = 0;
+    const visited = new Set([0]);
+    const pills = [];
+
+    if (tourPillsWrap) {
+      tourCards.forEach((_, idx) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'tour-step-pill';
+        pill.textContent = String(idx + 1).padStart(2, '0');
+        pill.setAttribute('aria-label', `Go to card ${idx + 1}`);
+        pill.addEventListener('click', () => goToTourCard(idx));
+        tourPillsWrap.appendChild(pill);
+        pills.push(pill);
+      });
+    }
+
+    const renderTour = (direction = 'next') => {
+      const total = tourCards.length;
+      const isAr = document.documentElement.lang === 'ar';
+      tourCards.forEach((c, idx) => {
+        const isCurrent = idx === tourIdx;
+        c.classList.toggle('tour-current', isCurrent);
+        c.classList.toggle('tour-slide-prev', isCurrent && direction === 'prev');
+        if (isCurrent) {
+          c.classList.remove('hidden');
+          // restart slide animation
+          c.style.animation = 'none';
+          void c.offsetWidth;
+          c.style.animation = '';
+        }
+      });
+      pills.forEach((p, idx) => {
+        p.classList.toggle('active', idx === tourIdx);
+        p.classList.toggle('visited', visited.has(idx) && idx !== tourIdx);
+        p.setAttribute('aria-current', idx === tourIdx ? 'step' : 'false');
+      });
+      if (tourCounter) {
+        const num = String(tourIdx + 1).padStart(2, '0');
+        const tot = String(total).padStart(2, '0');
+        tourCounter.textContent = isAr ? `البطاقة ${num} من ${tot}` : `Card ${num} of ${tot}`;
+      }
+      if (tourProgressFill) {
+        tourProgressFill.style.width = `${((tourIdx + 1) / total) * 100}%`;
+      }
+      if (tourPrevBtn) tourPrevBtn.disabled = tourIdx === 0;
+      if (tourNextBtn) {
+        const atEnd = tourIdx === total - 1;
+        tourNextBtn.textContent = atEnd
+          ? (isAr ? 'البدء من جديد ↺' : 'Start over ↺')
+          : (isAr ? 'البطاقة التالية ←' : 'Next card →');
+      }
+    };
+
+    const goToTourCard = (nextIdx) => {
+      const total = tourCards.length;
+      const clamped = ((nextIdx % total) + total) % total;
+      const dir = clamped < tourIdx ? 'prev' : 'next';
+      tourIdx = clamped;
+      visited.add(tourIdx);
+      renderTour(dir);
+    };
+
+    const setViewMode = (mode) => {
+      const isTour = mode === 'tour';
+      featureSection.classList.toggle('tour-mode', isTour);
+      if (viewTourBtn) viewTourBtn.classList.toggle('active', isTour);
+      if (viewGridBtn) viewGridBtn.classList.toggle('active', !isTour);
+      if (filterBar) filterBar.style.display = isTour ? 'none' : 'flex';
+      if (isTour) {
+        tourCards.forEach((c) => c.classList.remove('hidden'));
+        renderTour('next');
+      }
+    };
+
+    if (tourPrevBtn) tourPrevBtn.addEventListener('click', () => goToTourCard(tourIdx - 1));
+    if (tourNextBtn) tourNextBtn.addEventListener('click', () => goToTourCard(tourIdx + 1));
+    if (viewTourBtn) viewTourBtn.addEventListener('click', () => setViewMode('tour'));
+    if (viewGridBtn) viewGridBtn.addEventListener('click', () => setViewMode('grid'));
+
+    // Touch / swipe navigation inside the tour deck
+    let touchStartX = null;
+    tourGrid.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!featureSection.classList.contains('tour-mode')) return;
+        touchStartX = e.touches[0].clientX;
+      },
+      { passive: true },
+    );
+    tourGrid.addEventListener(
+      'touchend',
+      (e) => {
+        if (touchStartX === null || !featureSection.classList.contains('tour-mode')) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) < 42) return;
+        const isRtl = document.documentElement.dir === 'rtl';
+        const forward = isRtl ? dx > 0 : dx < 0;
+        goToTourCard(forward ? tourIdx + 1 : tourIdx - 1);
+      },
+      { passive: true },
+    );
+
+    // Keyboard navigation when focused inside the tour section
+    featureSection.addEventListener('keydown', (e) => {
+      if (!featureSection.classList.contains('tour-mode')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const isRtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowRight') goToTourCard(isRtl ? tourIdx - 1 : tourIdx + 1);
+      if (e.key === 'ArrowLeft') goToTourCard(isRtl ? tourIdx + 1 : tourIdx - 1);
+    });
+
+    setViewMode('tour');
+  }
 })();
